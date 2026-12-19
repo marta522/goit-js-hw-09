@@ -9,6 +9,8 @@ const formData = {
 };
 if (savedState) {
   const state = JSON.parse(savedState);
+  formData.email = state.email ?? '';
+  formData.message = state.message ?? '';
   inputEmail.value = state.email;
   textarea.value = state.message;
 }
