@@ -1,9 +1,9 @@
-const form = document.querySelector('form');
-const inputEmail = document.querySelector('input');
-const textarea = document.querySelector('textarea');
+const form = document.querySelector('.feedback-form');
+const inputEmail = form.elements.email;
+const textarea = form.elements.message;
 const savedState = localStorage.getItem('feedback-form-state');
 
-const formState = {
+const formData = {
   email: inputEmail.value.trim(),
   message: textarea.value.trim(),
 };
@@ -13,18 +13,18 @@ if (savedState) {
   textarea.value = state.message;
 }
 form.addEventListener('input', () => {
-  formState.email = inputEmail.value.trim();
-  formState.message = textarea.value.trim();
-  localStorage.setItem('feedback-form-state', JSON.stringify(formState));
+  formData.email = inputEmail.value.trim();
+  formData.message = textarea.value.trim();
+  localStorage.setItem('feedback-form-state', JSON.stringify(formData));
 });
 form.addEventListener('submit', event => {
   event.preventDefault();
-  if (!formState.email || !formState.message) {
+  if (!formData.email || !formData.message) {
     console.log('Fill please all fields');
     return;
   }
 
-  console.log(formState);
+  console.log(formData);
   localStorage.removeItem('feedback-form-state');
   form.reset();
 });
