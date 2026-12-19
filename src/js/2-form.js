@@ -27,4 +27,7 @@ form.addEventListener('submit', event => {
   console.log(formData);
   localStorage.removeItem('feedback-form-state');
   form.reset();
+
+  formData.email = '';
+  formData.message = '';
 });
